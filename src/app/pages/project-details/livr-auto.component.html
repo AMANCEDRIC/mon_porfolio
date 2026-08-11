@@ -1,0 +1,104 @@
+<div class="max-w-container-max mx-auto px-6 py-12 md:py-24">
+      
+      <a routerLink="/" fragment="projects" class="inline-flex items-center gap-2 text-text-secondary hover:text-accent transition-colors mb-12">
+        <svg lucideArrowLeft [size]="16"></svg>
+        Retour aux projets
+      </a>
+
+      <header class="mb-16">
+        <h1 class="text-display-lg font-display font-bold text-text-primary mb-4 leading-tight">LIVR'AUTO</h1>
+        <h2 class="text-headline-md font-mono text-accent mb-8">Plateforme de gestion de livraison</h2>
+        <p class="text-body-lg text-text-secondary max-w-3xl leading-relaxed">
+          LIVR'AUTO est une solution destinée à faciliter la gestion des missions de livraison, des commandes, des livreurs et des paiements. Une architecture Full Stack pensée pour la scalabilité et la fiabilité.
+        </p>
+      </header>
+
+      <!-- Decorative Visual -->
+      <div class="w-full h-[400px] bg-surface border border-border rounded-lg mb-16 flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA0MCAwIEwgMCAwIDAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] z-0"></div>
+        <svg lucidePackage [size]="80" class="text-accent/50 z-10"></svg>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-12">
+        <div class="md:col-span-2 space-y-12">
+          
+          <section>
+            <h3 class="text-headline-md font-display font-bold mb-4 border-b border-border/50 pb-2">Contexte & Problématique</h3>
+            <p class="text-body-md text-text-secondary leading-relaxed mb-4">
+              La gestion des livraisons requiert une synchronisation en temps réel entre les clients, les livreurs et l'administration. Le défi principal était de concevoir un système capable d'assigner efficacement les missions tout en assurant un suivi fiable des paiements et de la localisation.
+            </p>
+          </section>
+
+          <section>
+            <h3 class="text-headline-md font-display font-bold mb-4 border-b border-border/50 pb-2">Architecture</h3>
+            <div class="p-6 bg-surface border border-border rounded-lg font-mono text-sm text-text-secondary mb-4">
+              <pre>
+Client
+   ↓
+Flutter / Web (Angular)
+   ↓
+REST API
+   ↓
+Quarkus
+   ↓
+Business Logic
+   ↓
+MySQL
+              </pre>
+            </div>
+            <p class="text-body-md text-text-secondary leading-relaxed mb-4">
+              L'API REST est construite avec Quarkus pour des performances optimales et une faible empreinte mémoire. Les clients incluent une application mobile Flutter pour les livreurs et une interface web Angular pour l'administration.
+            </p>
+          </section>
+
+          <section>
+            <h3 class="text-headline-md font-display font-bold mb-4 border-b border-border/50 pb-2">Fonctionnalités clés</h3>
+            <ul class="list-none space-y-3">
+              <li class="flex items-start gap-3 text-body-md text-text-secondary">
+                <svg lucideCheckCircle [size]="20" class="text-accent shrink-0 mt-0.5"></svg>
+                Gestion des utilisateurs et des rôles (Admin, Livreur, Client).
+              </li>
+              <li class="flex items-start gap-3 text-body-md text-text-secondary">
+                <svg lucideCheckCircle [size]="20" class="text-accent shrink-0 mt-0.5"></svg>
+                Création et affectation des missions de livraison.
+              </li>
+              <li class="flex items-start gap-3 text-body-md text-text-secondary">
+                <svg lucideCheckCircle [size]="20" class="text-accent shrink-0 mt-0.5"></svg>
+                Intégration des paiements (CinetPay, génération de liens).
+              </li>
+              <li class="flex items-start gap-3 text-body-md text-text-secondary">
+                <svg lucideCheckCircle [size]="20" class="text-accent shrink-0 mt-0.5"></svg>
+                Notifications en temps réel.
+              </li>
+            </ul>
+          </section>
+
+        </div>
+
+        <div class="space-y-8">
+          <div class="card bg-surface/50">
+            <h3 class="text-headline-sm font-display font-bold mb-4">Technologies</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-badge">Flutter</span>
+              <span class="tech-badge">Angular</span>
+              <span class="tech-badge">Java</span>
+              <span class="tech-badge">Quarkus</span>
+              <span class="tech-badge">MySQL</span>
+              <span class="tech-badge">Liquibase</span>
+              <span class="tech-badge">JWT</span>
+            </div>
+          </div>
+          
+          <div class="card bg-surface/50">
+            <h3 class="text-headline-sm font-display font-bold mb-4">Intégrations</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-badge">Firebase (FCM)</span>
+              <span class="tech-badge">CinetPay</span>
+              <span class="tech-badge">REST API</span>
+              <span class="tech-badge">Webhooks</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>

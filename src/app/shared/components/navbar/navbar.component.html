@@ -1,0 +1,25 @@
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border transition-all duration-300">
+      <div class="max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
+        <a routerLink="/" class="text-2xl font-display font-bold tracking-tighter hover:text-accent transition-colors">
+          CA<span class="text-accent">.</span>
+        </a>
+        
+        <nav class="hidden md:flex items-center gap-8 text-sm font-mono text-text-secondary">
+          <a routerLink="/" fragment="about" class="hover:text-accent transition-colors">/about</a>
+          <a routerLink="/" fragment="skills" class="hover:text-accent transition-colors">/skills</a>
+          <a routerLink="/" fragment="projects" class="hover:text-accent transition-colors">/projects</a>
+          <a routerLink="/" fragment="experience" class="hover:text-accent transition-colors">/experience</a>
+        </nav>
+        
+        <div class="hidden md:flex">
+          <a routerLink="/" fragment="contact" class="btn-primary py-2 px-4">
+            Me contacter
+          </a>
+        </div>
+        
+        <!-- Mobile menu button (placeholder) -->
+        <button class="md:hidden text-text-primary hover:text-accent">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </header>

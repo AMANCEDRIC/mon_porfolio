@@ -1,0 +1,50 @@
+/* You can add global styles to this file, and also import other style files */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased selection:bg-accent selection:text-background;
+    margin: 0;
+    padding: 0;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Custom Scrollbar for a premium feel */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262626;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #333333;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-background font-bold px-6 py-3 rounded text-sm transition-all duration-300;
+  }
+  .btn-secondary {
+    @apply bg-transparent text-text-primary font-medium px-6 py-3 rounded text-sm border border-border transition-all duration-300 hover:border-accent hover:text-accent;
+  }
+  .card {
+    @apply bg-surface border border-border rounded-card p-8 transition-all duration-300;
+  }
+  .card:hover {
+    @apply border-accent;
+  }
+  .tech-badge {
+    @apply inline-flex items-center gap-2 bg-surface text-text-primary border border-border font-mono text-xs px-3 py-1.5 rounded-pill transition-all duration-300;
+  }
+}

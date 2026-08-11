@@ -1,0 +1,88 @@
+    <section id="projects" class="py-24 border-t border-border/50">
+      <div class="max-w-container-max mx-auto px-6" appAnimateOnScroll>
+        
+        <div class="mb-16">
+          <h2 class="text-headline-lg font-display font-bold text-text-primary mb-2">
+            Projets.
+          </h2>
+          <div class="w-12 h-1 bg-accent"></div>
+          <p class="text-body-lg text-text-secondary mt-6 max-w-2xl">
+            Découvrez une sélection de mes réalisations, présentées sous forme d'études de cas pour comprendre ma démarche, de l'architecture jusqu'au résultat final.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-12">
+          
+          <!-- Projet Principal : LIVR'AUTO -->
+          <article class="card group relative overflow-hidden grid lg:grid-cols-2 gap-8 lg:gap-12 p-0 bg-surface">
+            <!-- Image / Visual placeholder -->
+            <div class="bg-background/80 h-64 lg:h-auto border-r border-border/50 relative overflow-hidden flex items-center justify-center p-8">
+              <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              
+              <div class="text-center">
+                <svg lucideTruck [size]="64" class="text-text-secondary group-hover:text-accent transition-colors duration-500 mx-auto mb-4"></svg>
+                <div class="font-display text-2xl font-bold tracking-widest text-text-primary">LIVR'AUTO</div>
+              </div>
+            </div>
+            
+            <div class="p-8 lg:py-12 lg:pr-12 flex flex-col justify-center">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="text-xs font-mono text-accent bg-accent/10 px-2 py-1 rounded">PROJET PRINCIPAL</span>
+              </div>
+              <h3 class="text-headline-md font-display font-bold text-text-primary mb-2">LIVR'AUTO</h3>
+              <p class="text-body-md text-text-secondary mb-6 line-clamp-3">
+                Plateforme complète de gestion de livraison destinée à faciliter la gestion des missions, des commandes, des livreurs et des paiements.
+              </p>
+              
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="text-xs font-mono text-text-secondary border border-border px-2 py-1 rounded-sm">Flutter</span>
+                <span class="text-xs font-mono text-text-secondary border border-border px-2 py-1 rounded-sm">Angular</span>
+                <span class="text-xs font-mono text-text-secondary border border-border px-2 py-1 rounded-sm">Quarkus</span>
+                <span class="text-xs font-mono text-text-secondary border border-border px-2 py-1 rounded-sm">MySQL</span>
+              </div>
+              
+              <div class="mt-auto">
+                <a routerLink="/projects/livr-auto" class="inline-flex items-center gap-2 text-text-primary font-bold hover:text-accent transition-colors">
+                  Lire l'étude de cas
+                  <svg lucideArrowRight [size]="16"></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 2 : Digisign -->
+          <article class="card group relative overflow-hidden grid lg:grid-cols-2 gap-8 lg:gap-12 p-0 bg-surface">
+            <!-- Image / Visual placeholder -->
+            <div class="bg-background/80 h-64 lg:h-auto border-r border-border/50 relative overflow-hidden flex items-center justify-center p-8 lg:order-2 lg:border-l lg:border-r-0">
+              <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              
+              <div class="text-center">
+                <svg lucidePenTool [size]="64" class="text-text-secondary group-hover:text-accent transition-colors duration-500 mx-auto mb-4"></svg>
+                <div class="font-display text-2xl font-bold tracking-widest text-text-primary">DIGISIGN</div>
+              </div>
+            </div>
+            
+            <div class="p-8 lg:py-12 lg:pl-12 flex flex-col justify-center lg:order-1">
+              <h3 class="text-headline-md font-display font-bold text-text-primary mb-2">Digisign / E-Parapheur</h3>
+              <p class="text-body-md text-text-secondary mb-6 line-clamp-3">
+                Solution d'entreprise pour la signature électronique de documents. Gestion des modèles, flux de validation, délégation et notifications sécurisées.
+              </p>
+              
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="text-xs font-mono text-text-secondary border border-border px-2 py-1 rounded-sm">Angular</span>
+                <span class="text-xs font-mono text-text-secondary border border-border px-2 py-1 rounded-sm">TypeScript</span>
+                <span class="text-xs font-mono text-text-secondary border border-border px-2 py-1 rounded-sm">Architecture Complexe</span>
+              </div>
+              
+              <div class="mt-auto">
+                <a routerLink="/projects/digisign" class="inline-flex items-center gap-2 text-text-primary font-bold hover:text-accent transition-colors">
+                  Lire l'étude de cas
+                  <svg lucideArrowRight [size]="16"></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
