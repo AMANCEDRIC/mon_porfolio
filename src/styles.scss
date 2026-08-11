@@ -48,3 +48,14 @@
     @apply inline-flex items-center gap-2 bg-surface text-text-primary border border-border font-mono text-xs px-3 py-1.5 rounded-pill transition-all duration-300;
   }
 }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

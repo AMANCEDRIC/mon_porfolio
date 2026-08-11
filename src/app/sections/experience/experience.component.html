@@ -1,7 +1,7 @@
     <section id="experience" class="py-24 border-t border-border/50">
-      <div class="max-w-container-max mx-auto px-6" appAnimateOnScroll>
+      <div class="max-w-container-max mx-auto px-6">
         
-        <div class="mb-16">
+        <div class="mb-16" appAnimateOnScroll>
           <h2 class="text-headline-lg font-display font-bold text-text-primary mb-2">
             Parcours.
           </h2>
@@ -19,7 +19,7 @@
             
             @for (exp of experiences(); track exp.id; let even = $even) {
               <!-- Timeline Item -->
-              <div class="relative flex flex-col md:flex-row items-center group">
+              <div class="relative flex flex-col md:flex-row items-center group" appAnimateOnScroll>
                 
                 <!-- Dot -->
                 <div class="absolute left-0 md:left-1/2 w-4 h-4 bg-background border-2 border-accent rounded-full transform -translate-x-1.5 md:-translate-x-1/2 mt-1.5 md:mt-0 z-10 group-hover:scale-125 transition-transform duration-300 shadow-[0_0_10px_rgba(0,255,65,0.5)]"></div>

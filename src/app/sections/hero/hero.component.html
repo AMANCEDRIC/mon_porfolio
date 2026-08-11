@@ -1,28 +1,29 @@
-<section class="min-h-[80vh] flex flex-col justify-center relative overflow-hidden">
-      <!-- Background subtle grid -->
-      <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA0MCAwIEwgMCAwIDAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAyKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] z-0"></div>
+<section class="min-h-[80vh] flex flex-col justify-center relative overflow-hidden bg-background">
+      <!-- Particle Canvas Background -->
+      <canvas #particleCanvas class="absolute inset-0 w-full h-full z-0 opacity-40"></canvas>
       
       <!-- Content -->
       <div class="max-w-container-max mx-auto px-6 w-full relative z-10 flex flex-col items-start gap-stack-md mt-16 md:mt-0">
         <div>
-          <h1 class="text-display-lg font-display font-bold text-text-primary mb-4 leading-tight">
-            Cédric AMAN
+          <h1 class="text-display-lg font-display font-bold text-text-primary mb-4 leading-tight min-h-[1.2em]">
+            {{ displayedName() }}<span class="inline-block w-1 h-10 ml-1 bg-accent animate-pulse" [class.hidden]="displayedName().length === 11"></span>
           </h1>
-          <h2 class="text-headline-md font-mono text-accent">
-            > Développeur Full Stack_
+          <h2 class="text-headline-md font-mono text-accent min-h-[1.2em]">
+            {{ displayedTitle() }}<span class="inline-block w-2.5 h-6 ml-1 bg-accent animate-[pulse_1s_infinite]" [class.opacity-0]="displayedTitle().length < 25 && displayedName().length === 11"></span>
           </h2>
         </div>
         
-        <p class="text-body-lg text-text-secondary max-w-[600px] mt-4">
+        <p class="text-body-lg text-text-secondary max-w-[600px] mt-4 opacity-0 animate-[fadeIn_1s_ease-out_2.5s_forwards]">
           Je conçois et développe des applications web et mobiles modernes, de l’interface utilisateur jusqu’aux API et services backend.
         </p>
         
-        <div class="flex flex-col sm:flex-row gap-4 mt-8">
+        <div class="flex flex-col sm:flex-row gap-4 mt-8 opacity-0 animate-[fadeIn_1s_ease-out_3s_forwards]">
           <a routerLink="/" fragment="projects" class="btn-primary">
             Voir mes projets
           </a>
-          <a routerLink="/" fragment="contact" class="btn-secondary">
-            Me contacter
+          <a href="assets/cv/cedric-aman-cv.pdf" download="CV_Cedric_AMAN.pdf" target="_blank" class="btn-secondary flex items-center justify-center gap-2">
+            <svg lucideDownload [size]="18"></svg>
+            Télécharger mon CV
           </a>
         </div>
       </div>

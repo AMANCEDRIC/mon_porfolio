@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { SeoService } from '../../core/services/seo.service';
 import { RouterLink } from '@angular/router';
 import { LucideArrowLeft, LucidePackage, LucideCheckCircle } from '@lucide/angular';
 
@@ -8,4 +9,14 @@ import { LucideArrowLeft, LucidePackage, LucideCheckCircle } from '@lucide/angul
   imports: [RouterLink, LucideArrowLeft, LucidePackage, LucideCheckCircle],
   templateUrl: './livr-auto.component.html'
 })
-export class LivrAutoComponent {}
+export class LivrAutoComponent implements OnInit {
+  private seoService = inject(SeoService);
+
+  ngOnInit(): void {
+    this.seoService.updateMetadata({
+      title: 'LIVR\'AUTO - Étude de cas',
+      description: 'Découvrez la conception et l\'architecture de LIVR\'AUTO, une application complète de gestion logistique développée avec Flutter, Angular et Quarkus.',
+      url: '/projects/livr-auto'
+    });
+  }
+}

@@ -17,9 +17,26 @@
           </a>
         </div>
         
-        <!-- Mobile menu button (placeholder) -->
-        <button class="md:hidden text-text-primary hover:text-accent">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <!-- Mobile menu button -->
+        <button (click)="toggleMenu()" class="md:hidden text-text-primary hover:text-accent p-2">
+          @if (isMenuOpen()) {
+            <!-- Close icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+          } @else {
+            <!-- Hamburger icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          }
         </button>
       </div>
+      
+      <!-- Mobile Dropdown -->
+      @if (isMenuOpen()) {
+        <div class="md:hidden absolute top-20 left-0 w-full bg-surface border-b border-border shadow-lg py-4 px-6 flex flex-col gap-4 text-body-md font-mono">
+          <a routerLink="/" fragment="about" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/about</a>
+          <a routerLink="/" fragment="skills" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/skills</a>
+          <a routerLink="/" fragment="projects" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/projects</a>
+          <a routerLink="/" fragment="experience" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/experience</a>
+          <a routerLink="/" fragment="contact" (click)="closeMenu()" class="btn-primary py-2 px-4 text-center mt-2">Me contacter</a>
+        </div>
+      }
     </header>

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { SeoService } from '../../core/services/seo.service';
 import { HeroComponent } from '../../sections/hero/hero.component';
 import { AboutComponent } from '../../sections/about/about.component';
 import { SkillsComponent } from '../../sections/skills/skills.component';
@@ -21,4 +22,12 @@ import { ContactComponent } from '../../sections/contact/contact.component';
   ],
   templateUrl: './home.component.html'
 })
-export class HomeComponent {}
+export class HomeComponent implements OnInit {
+  private seoService = inject(SeoService);
+
+  ngOnInit(): void {
+    this.seoService.updateMetadata({
+      url: '/'
+    });
+  }
+}
