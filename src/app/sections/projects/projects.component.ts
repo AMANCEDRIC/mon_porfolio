@@ -1,12 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideTruck, LucideArrowRight, LucidePenTool } from '@lucide/angular';
+import { LucideTruck, LucideArrowRight, LucidePenTool, LucidePackage } from '@lucide/angular';
 import { AnimateOnScrollDirective } from '../../shared/directives/animate-on-scroll.directive';
+import { PortfolioDataService } from '../../core/services/portfolio-data.service';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [RouterLink, LucideTruck, LucideArrowRight, LucidePenTool, AnimateOnScrollDirective],
+  imports: [RouterLink, LucideTruck, LucideArrowRight, LucidePenTool, LucidePackage, AnimateOnScrollDirective],
   templateUrl: './projects.component.html'
 })
-export class ProjectsComponent {}
+export class ProjectsComponent {
+  private dataService = inject(PortfolioDataService);
+  projects = this.dataService.projects;
+}

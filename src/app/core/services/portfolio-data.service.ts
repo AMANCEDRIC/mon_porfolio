@@ -1,0 +1,93 @@
+import { Injectable, signal } from '@angular/core';
+import { Project } from '../models/project.model';
+import { Experience } from '../models/experience.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class PortfolioDataService {
+  
+  // Using Signals for state management
+  private _projects = signal<Project[]>([
+    {
+      id: '1',
+      title: 'LIVR\'AUTO',
+      slug: 'livr-auto',
+      iconName: 'truck',
+      shortDescription: 'Application complète de gestion logistique et de livraison. Implémentée avec Flutter, Angular et Quarkus pour une performance optimale.'
+    },
+    {
+      id: '2',
+      title: 'DIGISIGN',
+      slug: 'digisign',
+      iconName: 'pen-tool',
+      shortDescription: 'Solution B2B de signature électronique d\'entreprise. Gestion complète des workflows de validation sécurisés.'
+    }
+  ]);
+
+  private _experiences = signal<Experience[]>([
+    {
+      id: 'exp1',
+      role: 'Développeur d\'application junior',
+      company: 'Cryptoneo',
+      location: 'Abidjan, Cocody',
+      startDate: 'Mars 2025',
+      endDate: 'Présent',
+      type: 'work',
+      description: [
+        'Initiation au développement back-end avec Java et Quarkus.',
+        'Développement d\'applications.',
+        'Collaboration avec l\'équipe de test pour assurer la qualité des applications livrées.',
+        'Test et débogage des applications.',
+        'Collaboration avec l\'équipe de conception.'
+      ]
+    },
+    {
+      id: 'exp2',
+      role: 'Développeur d\'application stagiaire',
+      company: 'Cryptoneo',
+      location: 'Abidjan, Cocody',
+      startDate: 'Mars 2024',
+      endDate: 'Mars 2025',
+      type: 'work',
+      description: [
+        'Participation à des projets de développement.',
+        'Intégration de nouvelles fonctionnalités.',
+        'Support technique aux utilisateurs.'
+      ]
+    },
+    {
+      id: 'edu1',
+      role: 'BTS en Informatique Développement D\'Application (IDA)',
+      company: 'Académie Internationale des Sciences et Techniques',
+      location: 'Treichville',
+      startDate: 'Septembre 2021',
+      endDate: 'Août 2023',
+      type: 'education',
+      description: [
+        'Projets scolaires en développement d\'application web en PHP Laravel.',
+        'Matières principales : Algorithmique, Programmation, Bases de données, Merise.'
+      ]
+    },
+    {
+      id: 'edu2',
+      role: 'Baccalauréat série D',
+      company: 'Lycée Moderne Fatim Sylla',
+      location: 'Tiapoum',
+      startDate: '2019',
+      endDate: '2020',
+      type: 'education',
+      description: []
+    }
+  ]);
+
+  // Expose signals as readonly
+  readonly projects = this._projects.asReadonly();
+  readonly experiences = this._experiences.asReadonly();
+
+  constructor() { }
+
+  getProjectBySlug(slug: string): Project | undefined {
+    return this._projects().find(p => p.slug === slug);
+  }
+}
