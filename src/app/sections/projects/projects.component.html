@@ -1,7 +1,7 @@
-    <section id="projects" class="py-24 border-t border-border/50">
-      <div class="max-w-container-max mx-auto px-6" appAnimateOnScroll>
+    <section id="projects" class="py-24">
+      <div class="max-w-container-max mx-auto px-6">
         
-        <div class="mb-16">
+        <div class="mb-16" appAnimateOnScroll>
           <h2 class="text-headline-lg font-display font-bold text-text-primary mb-2">
             Projets.
           </h2>
@@ -15,7 +15,7 @@
           
           @for (project of projects(); track project.id) {
             <!-- Project Card -->
-            <div class="card group flex flex-col h-full relative overflow-hidden bg-surface border border-border/50 hover:border-accent/50 transition-colors duration-500 rounded-lg p-8">
+            <div class="card group flex flex-col h-full relative overflow-hidden bg-surface border border-border/50 hover:border-accent/50 transition-colors duration-500 rounded-lg p-8" appAnimateOnScroll [style.transition-delay]="($index * 150) + 'ms'">
               
               <!-- Background abstract pattern -->
               <div class="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl group-hover:bg-accent/10 transition-colors duration-700 pointer-events-none"></div>

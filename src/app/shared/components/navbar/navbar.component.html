@@ -1,7 +1,7 @@
 <header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border transition-all duration-300">
       <div class="max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
-        <a routerLink="/" class="text-2xl font-display font-bold tracking-tighter hover:text-accent transition-colors">
-          CA<span class="text-accent">.</span>
+        <a routerLink="/" class="flex items-center hover:opacity-80 transition-opacity">
+          <img src="/mon_logo_1.png" alt="Cédric AMAN Logo" class="h-10 w-auto object-contain drop-shadow-[0_0_8px_rgba(0,255,65,0.5)]">
         </a>
         
         <nav class="hidden md:flex items-center gap-8 text-sm font-mono text-text-secondary">
@@ -11,14 +11,31 @@
           <a routerLink="/" fragment="experience" class="hover:text-accent transition-colors">/experience</a>
         </nav>
         
-        <div class="hidden md:flex">
-          <a routerLink="/" fragment="contact" class="btn-primary py-2 px-4">
+        <!-- Theme Toggle & Contact (Desktop) -->
+        <div class="hidden md:flex items-center gap-6">
+          <button (click)="themeService.toggleTheme()" class="text-text-secondary hover:text-accent transition-colors" aria-label="Toggle theme">
+            @if (themeService.theme() === 'dark') {
+              <svg lucideSun [size]="20"></svg>
+            } @else {
+              <svg lucideMoon [size]="20"></svg>
+            }
+          </button>
+          <a routerLink="/" fragment="contact" class="btn-primary">
             Me contacter
           </a>
         </div>
         
         <!-- Mobile menu button -->
-        <button (click)="toggleMenu()" class="md:hidden text-text-primary hover:text-accent p-2">
+        <div class="md:hidden flex items-center gap-4">
+          <button (click)="themeService.toggleTheme()" class="text-text-secondary hover:text-accent transition-colors" aria-label="Toggle theme">
+            @if (themeService.theme() === 'dark') {
+              <svg lucideSun [size]="20"></svg>
+            } @else {
+              <svg lucideMoon [size]="20"></svg>
+            }
+          </button>
+          
+          <button (click)="toggleMenu()" class="text-text-primary hover:text-accent p-2">
           @if (isMenuOpen()) {
             <!-- Close icon -->
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
@@ -28,15 +45,22 @@
           }
         </button>
       </div>
+      </div>
       
       <!-- Mobile Dropdown -->
-      @if (isMenuOpen()) {
-        <div class="md:hidden absolute top-20 left-0 w-full bg-surface border-b border-border shadow-lg py-4 px-6 flex flex-col gap-4 text-body-md font-mono">
-          <a routerLink="/" fragment="about" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/about</a>
-          <a routerLink="/" fragment="skills" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/skills</a>
-          <a routerLink="/" fragment="projects" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/projects</a>
-          <a routerLink="/" fragment="experience" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/experience</a>
-          <a routerLink="/" fragment="contact" (click)="closeMenu()" class="btn-primary py-2 px-4 text-center mt-2">Me contacter</a>
-        </div>
-      }
+      <div 
+        class="md:hidden absolute top-20 left-0 w-full bg-surface/95 backdrop-blur-md border-b border-border shadow-lg py-4 px-6 flex flex-col gap-4 text-body-md font-mono transition-all duration-300 ease-out origin-top"
+        [class.opacity-0]="!isMenuOpen()"
+        [class.pointer-events-none]="!isMenuOpen()"
+        [class.-translate-y-4]="!isMenuOpen()"
+        [class.opacity-100]="isMenuOpen()"
+        [class.pointer-events-auto]="isMenuOpen()"
+        [class.translate-y-0]="isMenuOpen()"
+      >
+        <a routerLink="/" fragment="about" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/about</a>
+        <a routerLink="/" fragment="skills" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/skills</a>
+        <a routerLink="/" fragment="projects" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/projects</a>
+        <a routerLink="/" fragment="experience" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/experience</a>
+        <a routerLink="/" fragment="contact" (click)="closeMenu()" class="btn-primary py-2 px-4 text-center mt-2">Me contacter</a>
+      </div>
     </header>

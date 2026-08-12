@@ -3,19 +3,20 @@ module.exports = {
   content: [
     "./src/**/*.{html,ts}",
   ],
+  darkMode: 'class', // Enable dark mode using the 'dark' class
   theme: {
     extend: {
       colors: {
-        background: '#0A0A0A',
-        surface: '#111111',
-        accent: '#00FF41',
+        background: 'var(--background)',
+        surface: 'var(--surface)',
+        accent: 'var(--accent)',
         text: {
-          primary: '#EDEDED',
-          secondary: '#8e9192', // Derived from outline/muted
+          primary: 'var(--text-primary)',
+          secondary: 'var(--text-secondary)',
         },
         border: {
-          DEFAULT: '#262626',
-          hover: '#333333'
+          DEFAULT: 'var(--border)',
+          hover: 'var(--border-hover)'
         }
       },
       fontFamily: {

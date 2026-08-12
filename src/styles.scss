@@ -1,12 +1,32 @@
-/* You can add global styles to this file, and also import other style files */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Light Mode Colors */
+  --background: #FFFFFF;
+  --surface: #F9FAFB;
+  --accent: #00CC33; /* Adjusted slightly for better contrast on light */
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --border: #E5E7EB;
+  --border-hover: #D1D5DB;
+}
+
+.dark {
+  /* Dark Mode Colors (Current Default) */
+  --background: #0A0A0A;
+  --surface: #111111;
+  --accent: #00FF41;
+  --text-primary: #EDEDED;
+  --text-secondary: #8e9192;
+  --border: #262626;
+  --border-hover: #333333;
+}
+
 @layer base {
   body {
-    @apply bg-background text-text-primary font-sans antialiased selection:bg-accent selection:text-background;
+    @apply bg-background text-text-primary font-sans antialiased selection:bg-accent selection:text-background transition-colors duration-300;
     margin: 0;
     padding: 0;
   }
@@ -15,19 +35,19 @@
     @apply font-display tracking-tight;
   }
 
-  /* Custom Scrollbar for a premium feel */
+  /* Custom Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #0A0A0A;
+    background: var(--background);
   }
   ::-webkit-scrollbar-thumb {
-    background: #262626;
+    background: var(--border);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #333333;
+    background: var(--border-hover);
   }
 }
 
@@ -58,4 +78,10 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
 }
