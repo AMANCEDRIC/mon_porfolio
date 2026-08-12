@@ -21,7 +21,14 @@ export class PortfolioDataService {
       title: 'DIGISIGN',
       slug: 'digisign',
       iconName: 'pen-tool',
-      shortDescription: 'Solution B2B de signature électronique d\'entreprise. Gestion complète des workflows de validation sécurisés.'
+      shortDescription: 'Participation au développement d\'une application web métier destinée à la gestion de processus numériques. Technologies : Angular, TypeScript, API REST... Rôle : Développement frontend, intégration API, correction de bugs et amélioration de l\'interface.'
+    },
+    {
+      id: '3',
+      title: 'Lecteur CEV',
+      slug: '',
+      iconName: 'scan',
+      shortDescription: 'Application de lecture et vérification de documents signés (Code Électronique Visible). Développé avec un Backend Quarkus et un Frontend Mobile Flutter (Projet démo personnel).'
     }
   ]);
 
