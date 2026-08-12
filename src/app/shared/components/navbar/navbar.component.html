@@ -5,10 +5,10 @@
         </a>
         
         <nav class="hidden md:flex items-center gap-8 text-sm font-mono text-text-secondary">
-          <a routerLink="/" fragment="about" class="hover:text-accent transition-colors">/about</a>
-          <a routerLink="/" fragment="skills" class="hover:text-accent transition-colors">/skills</a>
-          <a routerLink="/" fragment="projects" class="hover:text-accent transition-colors">/projects</a>
-          <a routerLink="/" fragment="experience" class="hover:text-accent transition-colors">/experience</a>
+          <a routerLink="/" fragment="about" class="relative hover:text-accent transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">/about</a>
+          <a routerLink="/" fragment="skills" class="relative hover:text-accent transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">/skills</a>
+          <a routerLink="/" fragment="projects" class="relative hover:text-accent transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">/projects</a>
+          <a routerLink="/" fragment="experience" class="relative hover:text-accent transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full">/experience</a>
         </nav>
         
         <!-- Theme Toggle & Contact (Desktop) -->
@@ -57,10 +57,10 @@
         [class.pointer-events-auto]="isMenuOpen()"
         [class.translate-y-0]="isMenuOpen()"
       >
-        <a routerLink="/" fragment="about" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/about</a>
-        <a routerLink="/" fragment="skills" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/skills</a>
-        <a routerLink="/" fragment="projects" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/projects</a>
-        <a routerLink="/" fragment="experience" (click)="closeMenu()" class="text-text-primary hover:text-accent transition-colors py-2 border-b border-border/30">/experience</a>
+        <a routerLink="/" fragment="about" (click)="closeMenu()" class="text-text-primary hover:text-accent hover:pl-2 hover:bg-surface/50 transition-all duration-300 py-2 border-b border-border/30">/about</a>
+        <a routerLink="/" fragment="skills" (click)="closeMenu()" class="text-text-primary hover:text-accent hover:pl-2 hover:bg-surface/50 transition-all duration-300 py-2 border-b border-border/30">/skills</a>
+        <a routerLink="/" fragment="projects" (click)="closeMenu()" class="text-text-primary hover:text-accent hover:pl-2 hover:bg-surface/50 transition-all duration-300 py-2 border-b border-border/30">/projects</a>
+        <a routerLink="/" fragment="experience" (click)="closeMenu()" class="text-text-primary hover:text-accent hover:pl-2 hover:bg-surface/50 transition-all duration-300 py-2 border-b border-border/30">/experience</a>
         <a routerLink="/" fragment="contact" (click)="closeMenu()" class="btn-primary py-2 px-4 text-center mt-2">Me contacter</a>
       </div>
     </header>

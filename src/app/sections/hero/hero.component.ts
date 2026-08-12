@@ -1,11 +1,11 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideDownload } from '@lucide/angular';
+import { LucideDownload, LucideEye } from '@lucide/angular';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [RouterLink, LucideDownload],
+  imports: [RouterLink, LucideDownload, LucideEye],
   templateUrl: './hero.component.html'
 })
 export class HeroComponent implements OnInit {

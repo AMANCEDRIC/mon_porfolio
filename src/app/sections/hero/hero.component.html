@@ -2,7 +2,7 @@
   <div class="max-w-container-max mx-auto px-6 w-full relative z-10 flex flex-col lg:flex-row items-center justify-between mt-16 md:mt-0">
     
     <!-- Left Content -->
-    <div class="w-full lg:w-1/2 flex flex-col items-start gap-stack-md">
+    <div class="w-full lg:w-1/2 flex flex-col items-center lg:items-start gap-stack-md text-center lg:text-left">
       <div>
         <h1 class="text-display-lg font-display font-bold text-text-primary mb-4 leading-tight min-h-[1.2em]">
           {{ displayedName() }}<span class="inline-block w-1 h-10 ml-1 bg-accent animate-pulse" [class.hidden]="displayedName().length === 11"></span>
@@ -16,13 +16,13 @@
         Je conçois et développe des applications web et mobiles modernes, de l’interface utilisateur jusqu’aux API et services backend.
       </p>
       
-      <div class="flex flex-col sm:flex-row gap-4 mt-8 opacity-0 animate-[fadeIn_1s_ease-out_3s_forwards] w-full sm:w-auto">
+      <div class="flex flex-col sm:flex-row gap-4 mt-8 opacity-0 animate-[fadeIn_1s_ease-out_3s_forwards] w-full sm:w-auto items-center">
         <a routerLink="/" fragment="projects" class="btn-primary flex items-center justify-center w-full sm:w-auto">
           Voir mes projets
         </a>
-        <a href="assets/cv/cedric-aman-cv.pdf" download="CV_Cedric_AMAN.pdf" target="_blank" class="btn-secondary flex items-center justify-center gap-2 w-full sm:w-auto">
-          <svg lucideDownload [size]="18"></svg>
-          Télécharger mon CV
+        <a href="/assets/cv/cedric-aman-cv.pdf" target="_blank" class="btn-secondary flex items-center justify-center gap-2 w-full sm:w-auto">
+          <svg lucideEye [size]="18"></svg>
+          Voir mon CV
         </a>
       </div>
     </div>
