@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { LucideMail, LucideMessageCircle, LucideSend } from '@lucide/angular';
 import { AnimateOnScrollDirective } from '../../shared/directives/animate-on-scroll.directive';
 
@@ -14,6 +15,11 @@ export class ContactComponent {
   contactForm: FormGroup;
   isSubmitting = false;
   successMessage = '';
+  errorMessage = '';
+  
+  // URL Formspree connectée au compte de Cédric
+  private formspreeUrl = 'https://formspree.io/f/xdenzakq';
+  private http = inject(HttpClient);
 
   constructor(private fb: FormBuilder) {
     this.contactForm = this.fb.group({
@@ -27,18 +33,23 @@ export class ContactComponent {
   onSubmit() {
     if (this.contactForm.valid) {
       this.isSubmitting = true;
+      this.errorMessage = '';
       
-      // Simulation of an API call
-      setTimeout(() => {
-        this.isSubmitting = false;
-        this.successMessage = 'Votre message a été envoyé avec succès ! Je vous répondrai dans les plus brefs délais.';
-        this.contactForm.reset();
-        
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-          this.successMessage = '';
-        }, 5000);
-      }, 1500);
+      this.http.post(this.formspreeUrl, this.contactForm.value).subscribe({
+        next: () => {
+          this.isSubmitting = false;
+          this.successMessage = 'Votre message a été envoyé avec succès ! Je vous répondrai dans les plus brefs délais.';
+          this.contactForm.reset();
+          
+          setTimeout(() => {
+            this.successMessage = '';
+          }, 5000);
+        },
+        error: () => {
+          this.isSubmitting = false;
+          this.errorMessage = 'Une erreur est survenue lors de l\'envoi du message. Veuillez réessayer ou me contacter par email.';
+        }
+      });
     } else {
       this.contactForm.markAllAsTouched();
     }
