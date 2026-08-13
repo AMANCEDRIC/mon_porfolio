@@ -32,14 +32,8 @@ export class ThemeService {
       return;
     }
 
-    // 2. Check system preference
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (!prefersDark) {
-      this.theme.set('light');
-    } else {
-      // Default is dark anyway
-      this.theme.set('dark');
-    }
+    // 2. Force dark mode as the default theme
+    this.theme.set('dark');
   }
 
   private applyTheme(theme: Theme) {
