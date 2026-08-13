@@ -4,4 +4,5 @@ export interface Project {
   slug: string;
   iconName: 'truck' | 'pen-tool' | 'package' | string; 
   shortDescription: string;
+  liveUrl?: string;
 }

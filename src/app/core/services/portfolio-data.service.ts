@@ -29,6 +29,14 @@ export class PortfolioDataService {
       slug: '',
       iconName: 'scan',
       shortDescription: 'Application de lecture et vérification de documents signés (Code Électronique Visible). Développé avec un Backend Quarkus et un Frontend Mobile Flutter (Projet démo personnel).'
+    },
+    {
+      id: '4',
+      title: 'Edu-Manager',
+      slug: '',
+      iconName: 'graduation-cap',
+      shortDescription: 'Prototype de plateforme de gestion scolaire permettant aux enseignants de centraliser la gestion de leurs établissements, classes et élèves. Stack : Angular, Quarkus, Java. (Accès test : amancedric31@gmail.com / azerty)',
+      liveUrl: 'https://edu-manager-sooty-gamma.vercel.app/'
     }
   ]);
 

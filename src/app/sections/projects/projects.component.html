@@ -31,6 +31,8 @@
                     <svg lucidePenTool [size]="64" class="text-text-secondary group-hover:text-accent transition-colors duration-500 mx-auto mb-4"></svg>
                   } @else if (project.iconName === 'scan') {
                     <svg lucideScan [size]="64" class="text-text-secondary group-hover:text-accent transition-colors duration-500 mx-auto mb-4"></svg>
+                  } @else if (project.iconName === 'graduation-cap') {
+                    <svg lucideGraduationCap [size]="64" class="text-text-secondary group-hover:text-accent transition-colors duration-500 mx-auto mb-4"></svg>
                   } @else {
                     <svg lucidePackage [size]="64" class="text-text-secondary group-hover:text-accent transition-colors duration-500 mx-auto mb-4"></svg>
                   }
@@ -48,6 +50,14 @@
                     <a [routerLink]="['/projects', project.slug]" class="inline-flex items-center gap-2 text-text-primary font-bold hover:text-accent transition-colors">
                       Lire l'étude de cas
                       <svg lucideArrowRight [size]="16"></svg>
+                    </a>
+                  </div>
+                }
+                @if (project.liveUrl) {
+                  <div [class.mt-4]="project.slug" [class.mt-auto]="!project.slug">
+                    <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-accent font-bold hover:text-accent/80 transition-colors">
+                      Voir le prototype en ligne
+                      <svg lucideExternalLink [size]="16"></svg>
                     </a>
                   </div>
                 }
