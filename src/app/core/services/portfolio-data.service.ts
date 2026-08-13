@@ -14,7 +14,7 @@ export class PortfolioDataService {
       title: 'LIVR\'AUTO',
       slug: 'livr-auto',
       iconName: 'truck',
-      shortDescription: 'Application complète de gestion logistique et de livraison. Implémentée avec Flutter, Angular et Quarkus pour une performance optimale.'
+      shortDescription: 'Application mobile de livraison innovante. Son cœur métier : la répartition automatique et instantanée des paiements entre la boutique, le livreur et la plateforme via Mobile Money.'
     },
     {
       id: '2',

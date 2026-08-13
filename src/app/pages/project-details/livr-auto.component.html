@@ -25,30 +25,51 @@
           <section>
             <h3 class="text-headline-md font-display font-bold mb-4 border-b border-border/50 pb-2">Contexte & Problématique</h3>
             <p class="text-body-md text-text-secondary leading-relaxed mb-4">
-              La gestion des livraisons requiert une synchronisation en temps réel entre les clients, les livreurs et l'administration. Le défi principal était de concevoir un système capable d'assigner efficacement les missions tout en assurant un suivi fiable des paiements et de la localisation.
+              Dans le secteur de la livraison à domicile en Côte d'Ivoire, un modèle courant consiste pour une patronne (propriétaire de boutique ou e-commerçante) à confier ses livraisons à un livreur indépendant. Le client règle le colis et les frais de livraison à la réception, directement auprès du livreur. Ce schéma engendre plusieurs problèmes concrets :
             </p>
+            <ul class="list-none space-y-3 mb-6">
+              <li class="flex items-start gap-3 text-body-md text-text-secondary">
+                <svg lucideAlertCircle [size]="20" class="text-red-500 shrink-0 mt-0.5"></svg>
+                Le livreur se retrouve à manipuler l'argent de la patronne en plus de ses propres gains.
+              </li>
+              <li class="flex items-start gap-3 text-body-md text-text-secondary">
+                <svg lucideAlertCircle [size]="20" class="text-red-500 shrink-0 mt-0.5"></svg>
+                La patronne doit attendre que le livreur lui reverse sa part, créant frictions et manque de confiance.
+              </li>
+              <li class="flex items-start gap-3 text-body-md text-text-secondary">
+                <svg lucideAlertCircle [size]="20" class="text-red-500 shrink-0 mt-0.5"></svg>
+                Les erreurs, oublis et malentendus sur les montants sont très fréquents.
+              </li>
+              <li class="flex items-start gap-3 text-body-md text-text-secondary">
+                <svg lucideAlertCircle [size]="20" class="text-red-500 shrink-0 mt-0.5"></svg>
+                Il n'existe pas de traçabilité claire des transactions pour aucune des deux parties.
+              </li>
+            </ul>
           </section>
 
           <section>
-            <h3 class="text-headline-md font-display font-bold mb-4 border-b border-border/50 pb-2">Architecture</h3>
-            <div class="p-6 bg-surface border border-border rounded-lg font-mono text-sm text-text-secondary mb-4">
-              <pre>
-Client
-   ↓
-Flutter / Web (Angular)
-   ↓
-REST API
-   ↓
-Quarkus
-   ↓
-Business Logic
-   ↓
-MySQL
-              </pre>
-            </div>
+            <h3 class="text-headline-md font-display font-bold mb-4 border-b border-border/50 pb-2">L'Objectif : Le Split de Paiement Automatique</h3>
             <p class="text-body-md text-text-secondary leading-relaxed mb-4">
-              L'API REST est construite avec Quarkus pour des performances optimales et une faible empreinte mémoire. Les clients incluent une application mobile Flutter pour les livreurs et une interface web Angular pour l'administration.
+              Le <strong>cœur de l'application</strong> est la répartition automatique et instantanée des gains. LIVR'AUTO permet de scinder le paiement dès que le client règle la commande via Mobile Money. Chaque partie reçoit automatiquement sa part sur son compte, sans intermédiaire humain.
             </p>
+            
+            <div class="p-6 bg-surface border border-border rounded-lg font-mono text-sm text-text-secondary mb-4">
+              <div class="text-text-primary mb-3 font-bold uppercase tracking-wider text-xs">Exemple concret (Client paie : 8 500 F CFA)</div>
+              <ul class="space-y-3">
+                <li class="flex justify-between items-center border-b border-border/50 pb-2">
+                  <span>Colis (7 000) - Comm. (100)</span>
+                  <span class="text-accent font-bold">→ Patronne : 6 900 F CFA</span>
+                </li>
+                <li class="flex justify-between items-center border-b border-border/50 pb-2">
+                  <span>Frais de livraison</span>
+                  <span class="text-accent font-bold">→ Livreur : 1 500 F CFA</span>
+                </li>
+                <li class="flex justify-between items-center pb-1">
+                  <span>Commission plateforme</span>
+                  <span class="text-accent font-bold">→ Plateforme : 100 F CFA</span>
+                </li>
+              </ul>
+            </div>
           </section>
 
           <section>

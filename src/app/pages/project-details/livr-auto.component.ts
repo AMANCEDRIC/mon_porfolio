@@ -1,12 +1,12 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { SeoService } from '../../core/services/seo.service';
 import { RouterLink } from '@angular/router';
-import { LucideArrowLeft, LucidePackage, LucideCheckCircle } from '@lucide/angular';
+import { LucideArrowLeft, LucidePackage, LucideCheckCircle, LucideAlertCircle } from '@lucide/angular';
 
 @Component({
   selector: 'app-livr-auto',
   standalone: true,
-  imports: [RouterLink, LucideArrowLeft, LucidePackage, LucideCheckCircle],
+  imports: [RouterLink, LucideArrowLeft, LucidePackage, LucideCheckCircle, LucideAlertCircle],
   templateUrl: './livr-auto.component.html'
 })
 export class LivrAutoComponent implements OnInit {
